@@ -33,39 +33,36 @@ zed-version = "0.1.0"
 zed-rev = "93d745668805029476e6d7fbb19652116fed51de"
 
 [features]
-default = [
-    "wayland",
-    "x11",
-]
+default = ["wayland", "x11"]
 screen-capture = ["gpui/screen-capture"]
 test-support = ["gpui/test-support"]
 wayland = [
-    "dep:accesskit_unix",
-    "gpui_wgpu",
-    "ashpd/wayland",
-    "calloop-wayland-source",
-    "wayland-backend",
-    "wayland-client",
-    "wayland-cursor",
-    "wayland-protocols",
-    "wayland-protocols-plasma",
-    "wayland-protocols-wlr",
-    "filedescriptor",
-    "xkbcommon/wayland",
-    "open",
-    "gpui/wayland",
-    "uuid/v5",
+  "dep:accesskit_unix",
+  "gpui_wgpu",
+  "ashpd/wayland",
+  "calloop-wayland-source",
+  "wayland-backend",
+  "wayland-client",
+  "wayland-cursor",
+  "wayland-protocols",
+  "wayland-protocols-plasma",
+  "wayland-protocols-wlr",
+  "filedescriptor",
+  "xkbcommon/wayland",
+  "open",
+  "gpui/wayland",
+  "uuid/v5",
 ]
 x11 = [
-    "dep:accesskit_unix",
-    "gpui_wgpu",
-    "ashpd",
-    "as-raw-xcb-connection",
-    "x11rb",
-    "xkbcommon/x11",
-    "xim",
-    "filedescriptor",
-    "open",
+  "dep:accesskit_unix",
+  "gpui_wgpu",
+  "ashpd",
+  "as-raw-xcb-connection",
+  "x11rb",
+  "xkbcommon/x11",
+  "xim",
+  "filedescriptor",
+  "open",
 ]
 
 [lib]
@@ -90,13 +87,7 @@ optional = true
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.ashpd]
 version = "0.13"
-features = [
-    "async-io",
-    "inhibit",
-    "open_uri",
-    "file_chooser",
-    "settings",
-]
+features = ["async-io", "inhibit", "open_uri", "file_chooser", "settings"]
 optional = true
 default-features = false
 
@@ -153,10 +144,7 @@ version = "4"
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.oo7]
 version = "0.6"
-features = [
-    "async-std",
-    "native_crypto",
-]
+features = ["async-std", "native_crypto"]
 default-features = false
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.open]
@@ -171,10 +159,7 @@ version = "0.6"
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.smallvec]
 version = "1.6"
-features = [
-    "union",
-    "const_new",
-]
+features = ["union", "const_new"]
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.smol]
 version = "2.0"
@@ -192,11 +177,7 @@ features = ["serde"]
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.wayland-backend]
 version = "0.3.15"
-features = [
-    "client_system",
-    "dlopen",
-    "log",
-]
+features = ["client_system", "dlopen", "log"]
 optional = true
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.wayland-client]
@@ -209,11 +190,7 @@ optional = true
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.wayland-protocols]
 version = "0.32.9"
-features = [
-    "client",
-    "staging",
-    "unstable",
-]
+features = ["client", "staging", "unstable"]
 optional = true
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.wayland-protocols-plasma]
@@ -229,23 +206,20 @@ optional = true
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.x11rb]
 version = "0.13.1"
 features = [
-    "allow-unsafe-code",
-    "xkb",
-    "randr",
-    "xinput",
-    "cursor",
-    "resource_manager",
-    "sync",
-    "dri3",
+  "allow-unsafe-code",
+  "xkb",
+  "randr",
+  "xinput",
+  "cursor",
+  "resource_manager",
+  "sync",
+  "dri3",
 ]
 optional = true
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.xim]
 version = "0.4.0-zed"
-features = [
-    "x11rb-xcb",
-    "x11rb-client",
-]
+features = ["x11rb-xcb", "x11rb-client"]
 optional = true
 package = "zed-xim"
 

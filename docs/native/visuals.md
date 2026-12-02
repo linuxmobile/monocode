@@ -47,27 +47,34 @@ interactive content through `visual_show` or the equivalent executable command.
 ```js
 const state = visual.state({ quantity: 4, price: 12 });
 
-return () => visual.column([
-  visual.text("Cost explorer", { size: "title" }),
-  visual.stat("Total", "$" + state.quantity * state.price),
-  visual.slider("Quantity", state.quantity, 1, 20,
-    value => { state.quantity = value; }),
-  visual.button("Reset", () => { state.quantity = 4; }),
-], { gap: 16 });
+return () =>
+  visual.column(
+    [
+      visual.text("Cost explorer", { size: "title" }),
+      visual.stat("Total", "$" + state.quantity * state.price),
+      visual.slider("Quantity", state.quantity, 1, 20, (value) => {
+        state.quantity = value;
+      }),
+      visual.button("Reset", () => {
+        state.quantity = 4;
+      }),
+    ],
+    { gap: 16 },
+  );
 ```
 
 Handlers update local state and the app rerenders the component tree. The script interpreter persists while that view is retained. Reset recreates its initial state. `Math.random()` starts from a repeatable source-based seed, so generated example data is consistent when the program is checked or reopened. The header icons switch to the syntax-highlighted JavaScript source and reset the visual; source mode also offers a copy icon. Visuals grow to their full content height and scroll with the conversation. The source viewer scrolls long programs within its code pane.
 
-| Component | Signature |
-| --- | --- |
-| Layout | `column(children, {gap})`, `row(children, {gap})`, `grid(children, {columns, gap})` |
-| Text | `text(value, {size, color})`, `stat(label, value, {detail, color})` |
-| Data | `table(columns, rows)`, `chart(type, series, {labels, height})` |
-| Actions | `button(label, handler, {disabled})`, `toggle(label, value, handler)` |
-| Values | `slider(label, value, min, max, handler, {step})`, `input(label, value, handler, {placeholder})` |
-| Choices | `tabs(labels, selectedIndex, handler)`, `select(label, options, selectedIndex, handler)` |
-| Drawing | `canvas(shapes, {width, height})` |
-| Geometry | `scene(objects, {width, height, camera})` |
+| Component | Signature                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------ |
+| Layout    | `column(children, {gap})`, `row(children, {gap})`, `grid(children, {columns, gap})`              |
+| Text      | `text(value, {size, color})`, `stat(label, value, {detail, color})`                              |
+| Data      | `table(columns, rows)`, `chart(type, series, {labels, height})`                                  |
+| Actions   | `button(label, handler, {disabled})`, `toggle(label, value, handler)`                            |
+| Values    | `slider(label, value, min, max, handler, {step})`, `input(label, value, handler, {placeholder})` |
+| Choices   | `tabs(labels, selectedIndex, handler)`, `select(label, options, selectedIndex, handler)`         |
+| Drawing   | `canvas(shapes, {width, height})`                                                                |
+| Geometry  | `scene(objects, {width, height, camera})`                                                        |
 
 All functions above belong to `visual`. Option objects and their fields are optional unless the component needs the value. Chart types are `bar`, `line`, and `area`. Each series has a `label`, numeric `values`, and an optional semantic `color`. All series have equal lengths; labels, when supplied, match that length.
 
@@ -84,16 +91,32 @@ Let the app draw buttons, inputs, switches, and choice controls. Use layout comp
 Scenes accept boxes, spheres, cylinders, cones, planes, custom triangle meshes, and 3D polylines. Each object has a position, rotation in radians, scale, and semantic color. Mesh indices are triples of vertex indices. Geometry is transformed, clipped at the camera's near plane, lit, projected, and drawn with native GPUI paths. Dragging orbits the scene; Command/Control plus scroll changes its camera distance. Ordinary scrolling stays with the transcript.
 
 ```js
-return () => visual.scene([
-  visual.object({ kind: "box" }, {
-    rotation: [0.2, 0.5, 0], scale: [2, 1, 1], color: "accent",
-  }),
-  visual.object({
-    kind: "mesh",
-    vertices: [[-1, 0, 0], [1, 0, 0], [0, 2, 0]],
-    indices: [[0, 1, 2]],
-  }, { position: [2, 0, 0], color: "series2" }),
-], { height: 320 });
+return () =>
+  visual.scene(
+    [
+      visual.object(
+        { kind: "box" },
+        {
+          rotation: [0.2, 0.5, 0],
+          scale: [2, 1, 1],
+          color: "accent",
+        },
+      ),
+      visual.object(
+        {
+          kind: "mesh",
+          vertices: [
+            [-1, 0, 0],
+            [1, 0, 0],
+            [0, 2, 0],
+          ],
+          indices: [[0, 1, 2]],
+        },
+        { position: [2, 0, 0], color: "series2" },
+      ),
+    ],
+    { height: 320 },
+  );
 ```
 
 This renderer supports bounded geometry rather than arbitrary GPU shaders, external model files, or texture assets. Controls can alter geometry and camera parameters through state.

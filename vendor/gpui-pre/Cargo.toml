@@ -25,22 +25,14 @@ autobenches = false
 description = "Zed's GPU-accelerated UI framework (gpui-pre snapshot of zed@93d7456)"
 homepage = "https://gpui.rs"
 readme = "README.md"
-keywords = [
-    "desktop",
-    "gui",
-    "immediate",
-]
+keywords = ["desktop", "gui", "immediate"]
 categories = ["gui"]
 license = "Apache-2.0"
 repository = "https://github.com/zed-industries/zed"
 resolver = "2"
 
 [package.metadata.cargo-shear]
-ignored = [
-    "getrandom",
-    "objc2",
-    "objc2-metal",
-]
+ignored = ["getrandom", "objc2", "objc2-metal"]
 ignored-paths = ["src/_ownership_and_data_flow.rs"]
 
 [package.metadata.gpui-pre]
@@ -50,17 +42,8 @@ zed-rev = "93d745668805029476e6d7fbb19652116fed51de"
 
 [features]
 bench = ["bench-support"]
-bench-support = [
-    "profiler",
-    "dep:criterion",
-    "dep:bench_metrics",
-]
-default = [
-    "font-kit",
-    "wayland",
-    "x11",
-    "windows-manifest",
-]
+bench-support = ["profiler", "dep:criterion", "dep:bench_metrics"]
+default = ["font-kit", "wayland", "x11", "windows-manifest"]
 font-kit = []
 inspector = ["gpui_macros/inspector"]
 leak-detection = []
@@ -68,14 +51,14 @@ profiler = ["dep:hdrhistogram"]
 screen-capture = []
 stacker = ["dep:stacksafe"]
 test-support = [
-    "collections/test-support",
-    "http_client/test-support",
-    "wayland",
-    "x11",
-    "proptest",
-    "dep:futures-concurrency",
-    "dep:postage",
-    "dep:web-time",
+  "collections/test-support",
+  "http_client/test-support",
+  "wayland",
+  "x11",
+  "proptest",
+  "dep:futures-concurrency",
+  "dep:postage",
+  "dep:web-time",
 ]
 wayland = []
 windows-manifest = ["dep:embed-resource"]
@@ -112,10 +95,7 @@ version = "2.6.0"
 
 [dependencies.chrono]
 version = "0.4"
-features = [
-    "std",
-    "serde",
-]
+features = ["std", "serde"]
 default-features = true
 
 [dependencies.collections]
@@ -132,16 +112,7 @@ version = "1.0.12"
 
 [dependencies.derive_more]
 version = "2.1"
-features = [
-    "deref",
-    "deref_mut",
-    "from_str",
-    "add",
-    "add_assign",
-    "mul",
-    "mul_assign",
-    "not",
-]
+features = ["deref", "deref_mut", "from_str", "add", "add_assign", "mul", "mul_assign", "not"]
 
 [dependencies.etagere]
 version = "0.2"
@@ -180,21 +151,21 @@ package = "gpui-pre-http-client"
 [dependencies.image]
 version = "0.25.1"
 features = [
-    "bmp",
-    "dds",
-    "exr",
-    "ff",
-    "gif",
-    "hdr",
-    "ico",
-    "jpeg",
-    "png",
-    "pnm",
-    "qoi",
-    "rayon",
-    "tga",
-    "tiff",
-    "webp",
+  "bmp",
+  "dds",
+  "exr",
+  "ff",
+  "gif",
+  "hdr",
+  "ico",
+  "jpeg",
+  "png",
+  "pnm",
+  "qoi",
+  "rayon",
+  "tga",
+  "tiff",
+  "webp",
 ]
 default-features = false
 
@@ -241,13 +212,7 @@ package = "proptest"
 
 [dependencies.rand]
 version = "0.9"
-features = [
-    "std",
-    "std_rng",
-    "os_rng",
-    "small_rng",
-    "thread_rng",
-]
+features = ["std", "std_rng", "os_rng", "small_rng", "thread_rng"]
 default-features = false
 
 [dependencies.raw-window-handle]
@@ -259,20 +224,12 @@ package = "gpui-pre-refineable"
 
 [dependencies.regex]
 version = "1.5"
-features = [
-    "std",
-    "perf",
-]
+features = ["std", "perf"]
 default-features = true
 
 [dependencies.resvg]
 version = "0.46.0"
-features = [
-    "text",
-    "system-fonts",
-    "memmap-fonts",
-    "raster-images",
-]
+features = ["text", "system-fonts", "memmap-fonts", "raster-images"]
 default-features = false
 
 [dependencies.scheduler]
@@ -281,11 +238,7 @@ package = "gpui-pre-scheduler"
 
 [dependencies.schemars]
 version = "1.0"
-features = [
-    "std",
-    "indexmap2",
-    "derive",
-]
+features = ["std", "indexmap2", "derive"]
 default-features = false
 
 [dependencies.seahash]
@@ -293,35 +246,22 @@ version = "4.1"
 
 [dependencies.serde]
 version = "1.0"
-features = [
-    "rc",
-    "derive",
-]
+features = ["rc", "derive"]
 
 [dependencies.serde_json]
 version = "1.0.144"
-features = [
-    "preserve_order",
-    "raw_value",
-]
+features = ["preserve_order", "raw_value"]
 
 [dependencies.slotmap]
 version = "1.0.6"
 
 [dependencies.smallvec]
 version = "1.6"
-features = [
-    "union",
-    "const_new",
-]
+features = ["union", "const_new"]
 
 [dependencies.spin]
 version = "0.10"
-features = [
-    "mutex",
-    "spin_mutex",
-    "lock_api",
-]
+features = ["mutex", "spin_mutex", "lock_api"]
 default-features = false
 
 [dependencies.stacksafe]
@@ -338,15 +278,7 @@ package = "gpui-pre-sum-tree"
 
 [dependencies.taffy]
 version = "0.13.0"
-features = [
-    "std",
-    "taffy_tree",
-    "flexbox",
-    "grid",
-    "block_layout",
-    "float_layout",
-    "content_size",
-]
+features = ["std", "taffy_tree", "flexbox", "grid", "block_layout", "float_layout", "content_size"]
 default-features = false
 
 [dependencies.thiserror]
@@ -364,10 +296,7 @@ default-features = false
 
 [dependencies.uuid]
 version = "1.1"
-features = [
-    "serde",
-    "v4",
-]
+features = ["serde", "v4"]
 
 [dependencies.waker-fn]
 version = "1.2.0"
@@ -393,11 +322,7 @@ default-features = false
 
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.objc2-core-video]
 version = "0.3.2"
-features = [
-    "CVBuffer",
-    "CVImageBuffer",
-    "CVPixelBuffer",
-]
+features = ["CVBuffer", "CVImageBuffer", "CVPixelBuffer"]
 default-features = false
 
 [target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies.async-channel]
@@ -414,10 +339,7 @@ features = ["wasm_js"]
 
 [target.'cfg(target_family = "wasm")'.dependencies.uuid]
 version = "1.1"
-features = [
-    "serde",
-    "js",
-]
+features = ["serde", "js"]
 
 [target.'cfg(target_os = "macos")'.dependencies.log]
 version = "0.4"
@@ -435,24 +357,24 @@ optional = true
 [target.'cfg(target_os = "windows")'.dependencies.windows]
 version = "0.62"
 features = [
-    "Win32_Foundation",
-    "Win32_Graphics_Gdi",
-    "Win32_Security",
-    "Win32_Storage_FileSystem",
-    "Win32_System_Com",
-    "Win32_System_Com_StructuredStorage",
-    "Win32_System_IO",
-    "Win32_System_LibraryLoader",
-    "Win32_System_Ole",
-    "Win32_System_Threading",
-    "Win32_System_Variant",
-    "Win32_UI_Shell",
-    "Win32_UI_Shell_Common",
-    "Win32_UI_Shell_PropertiesSystem",
-    "Win32_UI_WindowsAndMessaging",
-    "Win32_System_Power",
-    "Win32_System_RemoteDesktop",
-    "Win32_System_WindowsProgramming",
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_IO",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Ole",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_Shell_PropertiesSystem",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Power",
+  "Win32_System_RemoteDesktop",
+  "Win32_System_WindowsProgramming",
 ]
 
 [lints.clippy]

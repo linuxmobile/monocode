@@ -31,15 +31,15 @@ sh scripts/perf/frame-run.sh   # then sample /proc/<pid>/status VmRSS
 
 ## Baseline (release, replay streaming at 25 deltas/s)
 
-| Phase | Main-thread CPU | RSS |
-|---|---|---|
-| idle, one blank chat | 0% | 165 MiB |
-| idle, 1.2 MiB transcript loaded | 0% | 211 MiB |
-| streaming a reply, before `pulse::land` | 32.6% mean of one core | 195 → 207 MiB |
-| streaming a reply, after `pulse::land` | 24.5% mean of one core | 195 → 207 MiB |
-| scrolling a finished reply (`MONOCODE_PERF_SCROLL=1500`) | 24.0% | 206 MiB |
-| streaming with deltas at 10/s | 21–23% | 203 MiB |
-| idle, 12.5 MiB / 3000-turn session open | 0.7% | 205 MiB |
+| Phase                                                    | Main-thread CPU        | RSS           |
+| -------------------------------------------------------- | ---------------------- | ------------- |
+| idle, one blank chat                                     | 0%                     | 165 MiB       |
+| idle, 1.2 MiB transcript loaded                          | 0%                     | 211 MiB       |
+| streaming a reply, before `pulse::land`                  | 32.6% mean of one core | 195 → 207 MiB |
+| streaming a reply, after `pulse::land`                   | 24.5% mean of one core | 195 → 207 MiB |
+| scrolling a finished reply (`MONOCODE_PERF_SCROLL=1500`) | 24.0%                  | 206 MiB       |
+| streaming with deltas at 10/s                            | 21–23%                 | 203 MiB       |
+| idle, 12.5 MiB / 3000-turn session open                  | 0.7%                   | 205 MiB       |
 
 The app's own code is only ~4–5% of that: `transcript.render` 15 ms/s,
 `shell.render` 12 ms/s, `transcript.rebuild` 7 ms/s, `conversation.render`
@@ -128,10 +128,10 @@ Measured with `scripts/perf/memory.sh <db>` (idle RSS sampled from
 `/proc/<pid>/status`), a store built by writing N turns of ~4 KiB markdown into
 one session:
 
-| Loaded transcript | RSS |
-|---|---|
-| blank session | 165 MiB |
-| 1.2 MiB (300 turns) | 205 MiB |
+| Loaded transcript     | RSS     |
+| --------------------- | ------- |
+| blank session         | 165 MiB |
+| 1.2 MiB (300 turns)   | 205 MiB |
 | 12.5 MiB (3000 turns) | 205 MiB |
 
 The transcript loads by page (`history::page_start`, `history_start`), so a

@@ -6,12 +6,12 @@ QuickJS runtime at run time. Nothing in the build, test, install or release path
 needs Node.js to use them, and they are committed so those paths never
 regenerate anything.
 
-| File | Size | Embedded by | Purpose |
-| --- | --- | --- | --- |
-| `native-editor.js` | 1.2 MB | `src/editor_analysis.rs` | CodeMirror editor bundle |
-| `native-format.js` | 2.1 MB | `src/editor_analysis.rs` | Prettier formatter bundle |
-| `settings-arcade.js` | 24 KB | `src/arcade.rs`, `src/composer_runner.rs` | Grid games and the composer runner |
-| `editor-palettes.json` | 8 KB | `src/theme.rs` | Editor syntax-colour palettes |
+| File                   | Size   | Embedded by                               | Purpose                            |
+| ---------------------- | ------ | ----------------------------------------- | ---------------------------------- |
+| `native-editor.js`     | 1.2 MB | `src/editor_analysis.rs`                  | CodeMirror editor bundle           |
+| `native-format.js`     | 2.1 MB | `src/editor_analysis.rs`                  | Prettier formatter bundle          |
+| `settings-arcade.js`   | 24 KB  | `src/arcade.rs`, `src/composer_runner.rs` | Grid games and the composer runner |
+| `editor-palettes.json` | 8 KB   | `src/theme.rs`                            | Editor syntax-colour palettes      |
 
 ## Why these are vendored rather than generated
 

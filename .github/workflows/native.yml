@@ -6,17 +6,17 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'crates/monocode-core/**'
-      - 'crates/monocode-gpui/**'
-      - 'crates/native-sign/**'
-      - 'vendor/gpui-pre*/**'
-      - 'xtask/**'
-      - 'scripts/*native*'
-      - 'scripts/*.sh'
-      - 'scripts/native-editor/**'
-      - 'scripts/native-settings/**'
-      - '.github/workflows/native.yml'
-      - '.github/workflows/native-release.yml'
+      - "crates/monocode-core/**"
+      - "crates/monocode-gpui/**"
+      - "crates/native-sign/**"
+      - "vendor/gpui-pre*/**"
+      - "xtask/**"
+      - "scripts/*native*"
+      - "scripts/*.sh"
+      - "scripts/native-editor/**"
+      - "scripts/native-settings/**"
+      - ".github/workflows/native.yml"
+      - ".github/workflows/native-release.yml"
 
 permissions:
   contents: read

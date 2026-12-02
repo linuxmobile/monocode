@@ -6,15 +6,15 @@ client.
 
 ## Code layout
 
-| Location | Responsibility |
-| --- | --- |
-| `crates/monocode-core/` | Provider transports, persistence, accounts, Git/files, remote connections and shared services |
-| `crates/monocode-gpui/` | Native shell, composer, transcript, editor, settings and platform UI |
-| `crates/monocode-gpui/Cargo.toml` | Independent native Cargo workspace, profiles and dependency patches |
-| `crates/monocode-host/` | Headless remote host: Axum server, device pairing, host database |
-| `xtask/` | Development runner, version bumping, packaging and release |
-| `scripts/install.sh`, `scripts/uninstall.sh` | XDG install and removal, no root |
-| `vendor/gpui-pre*/` | Pinned framework and the Linux platform patch |
+| Location                                     | Responsibility                                                                                |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `crates/monocode-core/`                      | Provider transports, persistence, accounts, Git/files, remote connections and shared services |
+| `crates/monocode-gpui/`                      | Native shell, composer, transcript, editor, settings and platform UI                          |
+| `crates/monocode-gpui/Cargo.toml`            | Independent native Cargo workspace, profiles and dependency patches                           |
+| `crates/monocode-host/`                      | Headless remote host: Axum server, device pairing, host database                              |
+| `xtask/`                                     | Development runner, version bumping, packaging and release                                    |
+| `scripts/install.sh`, `scripts/uninstall.sh` | XDG install and removal, no root                                                              |
+| `vendor/gpui-pre*/`                          | Pinned framework and the Linux platform patch                                                 |
 
 `monocode-core` has no GPUI dependency. Keep provider and storage behavior in
 core services, with UI work in GPUI views. Development uses isolated data;

@@ -10,19 +10,19 @@ All eleven providers have discovery, model selection and native transports.
 The live results below are historical spot checks, not certification of every
 provider feature or the current revision.
 
-| Provider | Transport | Last recorded live coverage |
-| --- | --- | --- |
-| Claude Code | stream-json | Streaming, resume and cancellation during the initial native slice |
-| Codex | app-server | Streaming, relaunch persistence, resumed context and cancellation (Oct 22) |
-| Cursor | ACP | Catalog, streaming, two-turn resume and read-only Plan mode (Oct 19) |
-| Grok Build | ACP | Catalog, streaming and two-turn resume (Oct 19) |
-| OpenCode | HTTP/SSE v1/v2 | Current transport has source review only; earlier ACP checks do not cover it |
-| Pi | RPC | Catalog, streaming and two-turn resume (Oct 19) |
-| omp | RPC | Catalog, streaming and two-turn resume (Oct 19) |
-| fx | ACP | Catalog, streaming and two-turn resume (Oct 19) |
-| Hermes Agent | ACP | Catalog; prompt blocked by upstream account credit (Oct 19) |
-| Antigravity | ACP | Protocol fixtures only; no installed server for a live check |
-| Devin | ACP | Catalog, streaming, two-turn resume and supervised write approval (Oct 19) |
+| Provider     | Transport      | Last recorded live coverage                                                  |
+| ------------ | -------------- | ---------------------------------------------------------------------------- |
+| Claude Code  | stream-json    | Streaming, resume and cancellation during the initial native slice           |
+| Codex        | app-server     | Streaming, relaunch persistence, resumed context and cancellation (Oct 22)   |
+| Cursor       | ACP            | Catalog, streaming, two-turn resume and read-only Plan mode (Oct 19)         |
+| Grok Build   | ACP            | Catalog, streaming and two-turn resume (Oct 19)                              |
+| OpenCode     | HTTP/SSE v1/v2 | Current transport has source review only; earlier ACP checks do not cover it |
+| Pi           | RPC            | Catalog, streaming and two-turn resume (Oct 19)                              |
+| omp          | RPC            | Catalog, streaming and two-turn resume (Oct 19)                              |
+| fx           | ACP            | Catalog, streaming and two-turn resume (Oct 19)                              |
+| Hermes Agent | ACP            | Catalog; prompt blocked by upstream account credit (Oct 19)                  |
+| Antigravity  | ACP            | Protocol fixtures only; no installed server for a live check                 |
+| Devin        | ACP            | Catalog, streaming, two-turn resume and supervised write approval (Oct 19)   |
 
 Changes to provider lifecycles on Oct 21 still need live checks, especially
 steering, compaction, rewind, warm resume, questions and MCP confirmations.
@@ -32,19 +32,19 @@ approval for every edit. Native Supervised mode does not add that guarantee.
 
 ## Application work
 
-| Area | Remaining verification or work |
-| --- | --- |
-| Chat | Live attachment/steering/rewind checks, complete keyboard selection and screen-reader navigation, richer nested task artifacts and provider-specific task controls |
-| History and workspace | Transcript/database paging, cache runtime checks, remaining desktop layout consumers, explicit import/export |
-| Files and Git | Visual/IME checks, media hosting, non-Git checkpoints, per-file checkpoint Undo/Keep and orchestration checkpoint integration |
-| Accounts and settings | Live OAuth/MCP authentication checks and remaining platform-specific settings behavior |
-| Inbox | Runtime/visual checks, inline video, linked-update notices and richer CI evidence/repair progress |
-| Notes | Runtime/visual checks and composer note-card presentation |
-| Automations | Scheduler, provider and recovery checks; current implementation has source review only |
-| Monos | Existing-data checks, live heartbeat and background delegation checks, native visual/document accessibility, floating-document interactions and durable orchestration recovery |
-| Remote connections | Real-machine installation/update, existing-data restoration and cross-platform checks; the existing host's feature limits still apply |
-| Integrations | Completion/approval notifications and sounds; Quick Composer attachments/shortcut checks, MCP/skills checks and remaining app-control endpoints |
-| Shared data | Concurrent desktop and remote-host use with active scheduled tasks remains unverified and deferred |
+| Area                  | Remaining verification or work                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chat                  | Live attachment/steering/rewind checks, complete keyboard selection and screen-reader navigation, richer nested task artifacts and provider-specific task controls             |
+| History and workspace | Transcript/database paging, cache runtime checks, remaining desktop layout consumers, explicit import/export                                                                   |
+| Files and Git         | Visual/IME checks, media hosting, non-Git checkpoints, per-file checkpoint Undo/Keep and orchestration checkpoint integration                                                  |
+| Accounts and settings | Live OAuth/MCP authentication checks and remaining platform-specific settings behavior                                                                                         |
+| Inbox                 | Runtime/visual checks, inline video, linked-update notices and richer CI evidence/repair progress                                                                              |
+| Notes                 | Runtime/visual checks and composer note-card presentation                                                                                                                      |
+| Automations           | Scheduler, provider and recovery checks; current implementation has source review only                                                                                         |
+| Monos                 | Existing-data checks, live heartbeat and background delegation checks, native visual/document accessibility, floating-document interactions and durable orchestration recovery |
+| Remote connections    | Real-machine installation/update, existing-data restoration and cross-platform checks; the existing host's feature limits still apply                                          |
+| Integrations          | Completion/approval notifications and sounds; Quick Composer attachments/shortcut checks, MCP/skills checks and remaining app-control endpoints                                |
+| Shared data           | Concurrent desktop and remote-host use with active scheduled tasks remains unverified and deferred                                                                             |
 
 ## Platform and distribution
 

@@ -30,14 +30,14 @@ name = "gpui"
 [features]
 default = ["font-kit", "wayland", "x11", "windows-manifest"]
 test-support = [
-    "collections/test-support",
-    "http_client/test-support",
-    "wayland",
-    "x11",
-    "proptest",
-    "dep:futures-concurrency",
-    "dep:postage",
-    "dep:web-time",
+  "collections/test-support",
+  "http_client/test-support",
+  "wayland",
+  "x11",
+  "proptest",
+  "dep:futures-concurrency",
+  "dep:postage",
+  "dep:web-time",
 ]
 bench-support = ["profiler", "dep:criterion", "dep:bench_metrics"]
 bench = ["bench-support"]
@@ -97,13 +97,13 @@ stacksafe = { workspace = true, optional = true }
 strum = { workspace = true }
 sum_tree = { workspace = true }
 taffy = { workspace = true, features = [
-    "std",
-    "taffy_tree",
-    "flexbox",
-    "grid",
-    "block_layout",
-    "float_layout",
-    "content_size",
+  "std",
+  "taffy_tree",
+  "flexbox",
+  "grid",
+  "block_layout",
+  "float_layout",
+  "content_size",
 ] }
 thiserror = { workspace = true }
 gpui_util = { workspace = true }
@@ -149,9 +149,9 @@ libc = { workspace = true }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { workspace = true, features = [
-    "Win32_System_Power",
-    "Win32_System_RemoteDesktop",
-    "Win32_System_WindowsProgramming",
+  "Win32_System_Power",
+  "Win32_System_RemoteDesktop",
+  "Win32_System_WindowsProgramming",
 ] }
 
 [lints]

@@ -61,7 +61,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Empty sessions lay out correctly in narrow or short panes.
 - Translucent cards render without flicker on macOS.
 
-
 ## [0.14.0] - 2026-10-17
 
 ### Added

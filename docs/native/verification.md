@@ -18,19 +18,19 @@ remaining runtime and platform work.
 Recorded after deleting `host/`, `package.json`, `package-lock.json` and the two
 asset generators, on Linux.
 
-| Check | Result |
-| --- | --- |
-| `git ls-files` for `.mjs`/`.cjs`/`.ts`/`.tsx` | 0 files |
-| `git ls-files` for `package.json`/lockfile/`tsconfig`/`vitest.config` | 0 files |
-| Embedded `.js` assets retained | 6, all evaluated by the app's QuickJS runtime (see [embedded assets](embedded-assets.md)) |
-| `monocode-host` library tests | 121 passed |
-| `monocode-host` integration tests | 8 serve, 27 git/workspace, 4 turn, 4 process-lifecycle, 7 service, 4 attachments, 1 memory |
-| Desktop↔host contract (`built_host_round_trip`) | Passed against the Rust host; previously only runnable against the TypeScript one |
-| `monocode-core` tests | 666 passed, 2 ignored |
-| `xtask` tests | 37 passed |
-| Rust formatting and strict Clippy | Clean for `monocode-host` and `xtask` |
-| CI workflows installing Node | 0 |
-| CI check that fails on reintroduced Node.js source | Present in `ci.yml` |
+| Check                                                                 | Result                                                                                     |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `git ls-files` for `.mjs`/`.cjs`/`.ts`/`.tsx`                         | 0 files                                                                                    |
+| `git ls-files` for `package.json`/lockfile/`tsconfig`/`vitest.config` | 0 files                                                                                    |
+| Embedded `.js` assets retained                                        | 6, all evaluated by the app's QuickJS runtime (see [embedded assets](embedded-assets.md))  |
+| `monocode-host` library tests                                         | 121 passed                                                                                 |
+| `monocode-host` integration tests                                     | 8 serve, 27 git/workspace, 4 turn, 4 process-lifecycle, 7 service, 4 attachments, 1 memory |
+| Desktop↔host contract (`built_host_round_trip`)                       | Passed against the Rust host; previously only runnable against the TypeScript one          |
+| `monocode-core` tests                                                 | 666 passed, 2 ignored                                                                      |
+| `xtask` tests                                                         | 37 passed                                                                                  |
+| Rust formatting and strict Clippy                                     | Clean for `monocode-host` and `xtask`                                                      |
+| CI workflows installing Node                                          | 0                                                                                          |
+| CI check that fails on reintroduced Node.js source                    | Present in `ci.yml`                                                                        |
 
 The contract test found five defects the host's own tests could not see: receipts
 without a session identity, `sessions.*` demanding a `projectId`, and dropped
@@ -39,24 +39,24 @@ assertion was proven able to fail by disabling the forwarding it checks.
 
 ## Recorded results
 
-| Check | Result |
-| --- | --- |
-| Complete native check (`npm run native:check`) | Passed |
-| Native script tests (`npm run native:test:dev`) | 19 passed, including development restarts, bundle data modes and dependency guards |
-| Native Rust formatting and strict Clippy | Passed for core and GPUI, including all targets |
-| Native core tests | 547 passed, 1 ignored |
-| GPUI tests | 551 passed, 11 ignored |
-| Editor asset regeneration and smoke checks | Passed, including large-file diff highlighting |
-| Remote checks | 50 core tests, 25 native runtime/UI tests, Connections and secret-input regressions passed; isolated Node-host and loopback SSH fixtures also passed |
-| Host suite | 112 passed, 6 skipped |
-| Production frontend | 5,560 tests passed, 13 skipped; TypeScript and production build passed under Node 24 |
-| Production Rust workspace | 698 tests passed, 1 SSH fixture ignored; formatting and strict Clippy passed |
-| Production macOS packaging | Tauri release `.app` built and its local ad-hoc signature verified |
-| Native macOS commands | `native:dev` built and launched; `native:build` produced an optimized app without launching it; both bundle signatures verified |
-| Native database defaults | Dev opened `Monocode Development/monocode.db`; release `--check-data` read the production database without migration |
-| Native UI and chat | Provider order, live Codex streaming, Stop, saved history after relaunch, resumed provider context, and file preview/source passed |
-| Native release UI | Restored existing workspace and conversation history from a consistent production database snapshot |
-| macOS notifications | Reminder appeared in Notification Center; opening it returned from Settings to the matching chat and cleared the reminder |
+| Check                                           | Result                                                                                                                                               |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Complete native check (`npm run native:check`)  | Passed                                                                                                                                               |
+| Native script tests (`npm run native:test:dev`) | 19 passed, including development restarts, bundle data modes and dependency guards                                                                   |
+| Native Rust formatting and strict Clippy        | Passed for core and GPUI, including all targets                                                                                                      |
+| Native core tests                               | 547 passed, 1 ignored                                                                                                                                |
+| GPUI tests                                      | 551 passed, 11 ignored                                                                                                                               |
+| Editor asset regeneration and smoke checks      | Passed, including large-file diff highlighting                                                                                                       |
+| Remote checks                                   | 50 core tests, 25 native runtime/UI tests, Connections and secret-input regressions passed; isolated Node-host and loopback SSH fixtures also passed |
+| Host suite                                      | 112 passed, 6 skipped                                                                                                                                |
+| Production frontend                             | 5,560 tests passed, 13 skipped; TypeScript and production build passed under Node 24                                                                 |
+| Production Rust workspace                       | 698 tests passed, 1 SSH fixture ignored; formatting and strict Clippy passed                                                                         |
+| Production macOS packaging                      | Tauri release `.app` built and its local ad-hoc signature verified                                                                                   |
+| Native macOS commands                           | `native:dev` built and launched; `native:build` produced an optimized app without launching it; both bundle signatures verified                      |
+| Native database defaults                        | Dev opened `Monocode Development/monocode.db`; release `--check-data` read the production database without migration                                 |
+| Native UI and chat                              | Provider order, live Codex streaming, Stop, saved history after relaunch, resumed provider context, and file preview/source passed                   |
+| Native release UI                               | Restored existing workspace and conversation history from a consistent production database snapshot                                                  |
+| macOS notifications                             | Reminder appeared in Notification Center; opening it returned from Settings to the matching chat and cleared the reminder                            |
 
 The ignored tests require explicit SSH/host fixtures, a Metal device or a manual
 frame-cost measurement. Cargo still reports an upstream future-compatibility
@@ -148,14 +148,14 @@ and [main CI workflow](https://github.com/hardbeat920/monocode/actions/runs/4090
 also passed for this commit. Native Core checks passed on macOS, Linux and
 Windows; the native desktop formatting, Clippy, tests and build passed on macOS.
 
-| Check | Result |
-| --- | --- |
-| Native script tests | 29 passed |
-| Native workspace formatting | Passed |
-| Strict Clippy for core and GPUI, all targets | Passed |
-| Native core tests | 640 passed, 2 ignored |
-| GPUI tests, run serially | 747 passed, 11 ignored |
-| Native macOS build, `native-dev` profile | Passed |
+| Check                                        | Result                 |
+| -------------------------------------------- | ---------------------- |
+| Native script tests                          | 29 passed              |
+| Native workspace formatting                  | Passed                 |
+| Strict Clippy for core and GPUI, all targets | Passed                 |
+| Native core tests                            | 640 passed, 2 ignored  |
+| GPUI tests, run serially                     | 747 passed, 11 ignored |
+| Native macOS build, `native-dev` profile     | Passed                 |
 
 The final checks used:
 
@@ -210,17 +210,17 @@ webpki-roots 1.0.11, p256 0.14.0 / crypto-bigint 0.7.10, zstd 0.14.3 /
 zstd-safe 8.2.0, and pulldown-cmark 0.13.6. The production lockfile was also
 updated for the shared mobile-link requirements and TLS patches.
 
-| Check | Result |
-| --- | --- |
-| Complete native check, including formatting and strict Clippy for all targets | Passed |
-| Native script tests | 29 passed |
-| Native core tests | 650 passed, 2 ignored |
-| GPUI tests, run serially | 761 passed, 11 ignored |
-| Shared phone-link tests in the native workspace | 25 passed |
-| Shared phone-link tests in the production workspace | 25 passed |
-| Native macOS executable build, `native-dev` profile | Passed |
-| Native RustSec vulnerability matches | 0; no advisory IDs ignored |
-| Long-history CPU benchmark | Passed for preview 10 and this candidate |
+| Check                                                                         | Result                                   |
+| ----------------------------------------------------------------------------- | ---------------------------------------- |
+| Complete native check, including formatting and strict Clippy for all targets | Passed                                   |
+| Native script tests                                                           | 29 passed                                |
+| Native core tests                                                             | 650 passed, 2 ignored                    |
+| GPUI tests, run serially                                                      | 761 passed, 11 ignored                   |
+| Shared phone-link tests in the native workspace                               | 25 passed                                |
+| Shared phone-link tests in the production workspace                           | 25 passed                                |
+| Native macOS executable build, `native-dev` profile                           | Passed                                   |
+| Native RustSec vulnerability matches                                          | 0; no advisory IDs ignored               |
+| Long-history CPU benchmark                                                    | Passed for preview 10 and this candidate |
 
 Regression coverage includes unsupported/unavailable branch-name providers,
 preserving the selected account, first-paint animation startup, settling to
@@ -255,11 +255,11 @@ were measured with no compiler jobs active. Each run sampled 80 positions in
 a conversation with 10,000 messages and checked that fewer than 100 visible
 rows were rendered.
 
-| CPU measurement | Preview 10 | Candidate |
-| --- | --- | --- |
-| Median of run p50 values | 12.27 ms | 11.87 ms |
-| Median of run p95 values | 13.20 ms | 12.72 ms |
-| Range of run p95 values | 12.41–13.28 ms | 12.56–13.65 ms |
+| CPU measurement          | Preview 10     | Candidate      |
+| ------------------------ | -------------- | -------------- |
+| Median of run p50 values | 12.27 ms       | 11.87 ms       |
+| Median of run p95 values | 13.20 ms       | 12.72 ms       |
+| Range of run p95 values  | 12.41–13.28 ms | 12.56–13.65 ms |
 
 The overlapping ranges show no material regression in this benchmark; they do
 not establish a speedup. These are CPU measurements at simulated 120 Hz
@@ -405,16 +405,16 @@ workspace (`crates/*`).
 
 ### Static checks and tests
 
-| Check | Command | Result |
-| --- | --- | --- |
-| Format, app workspace | `cargo fmt --all --check` | clean |
-| Format, root workspace | `cargo fmt --all --check` | clean |
-| Clippy, app workspace | `cargo clippy --workspace --all-targets --all-features -- -D warnings` | clean |
-| Clippy, root workspace | same, from `xtask/` | clean |
-| Core and host tests | `-p monocode-core -p monocode-host` | 843 passed, 3 ignored |
-| Host tests only | `-p monocode-host` | 177 passed |
-| Root workspace tests | `--workspace` from `xtask/` | 39 passed |
-| Desktop tests | `-p monocode-gpui -- --test-threads=1` | 789 passed, 25 failed, 1 ignored |
+| Check                  | Command                                                                | Result                           |
+| ---------------------- | ---------------------------------------------------------------------- | -------------------------------- |
+| Format, app workspace  | `cargo fmt --all --check`                                              | clean                            |
+| Format, root workspace | `cargo fmt --all --check`                                              | clean                            |
+| Clippy, app workspace  | `cargo clippy --workspace --all-targets --all-features -- -D warnings` | clean                            |
+| Clippy, root workspace | same, from `xtask/`                                                    | clean                            |
+| Core and host tests    | `-p monocode-core -p monocode-host`                                    | 843 passed, 3 ignored            |
+| Host tests only        | `-p monocode-host`                                                     | 177 passed                       |
+| Root workspace tests   | `--workspace` from `xtask/`                                            | 39 passed                        |
+| Desktop tests          | `-p monocode-gpui -- --test-threads=1`                                 | 789 passed, 25 failed, 1 ignored |
 
 The 25 desktop failures predate this migration; the baseline recorded on a
 pristine `linux` checkout was 786 passed / 25 failed, and the same 25 tests fail

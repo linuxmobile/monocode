@@ -30,15 +30,15 @@ The features on `gpui_platform` are platform-specific, so the list above is a sa
 
 - **macOS** — Rendering uses Metal and is always available, but glyph rasterization needs `font-kit`. Without it, GPUI falls back to a placeholder text system that lays text out but renders no glyphs.
 
-    ```toml
-    gpui_platform = { version = "*", features = ["font-kit"] }
-    ```
+  ```toml
+  gpui_platform = { version = "*", features = ["font-kit"] }
+  ```
 
 - **Linux / FreeBSD** — enable at least one windowing backend for desktop windows: `wayland`, `x11`, or both. These features also compile the renderer and text system, so no separate text feature is needed.
 
-    ```toml
-    gpui_platform = { version = "*", features = ["wayland", "x11"] }
-    ```
+  ```toml
+  gpui_platform = { version = "*", features = ["wayland", "x11"] }
+  ```
 
 - **Windows** — no features are required. Windowing uses Win32 and text uses DirectWrite. `font-kit` has no effect here.
 

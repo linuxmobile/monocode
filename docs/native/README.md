@@ -106,9 +106,9 @@ The signature is written next to the package as `package.sig`.
 
 Development stores `monocode.db` under:
 
-| Platform | Development directory |
-| --- | --- |
-| Linux | `$XDG_DATA_HOME/Monocode Development/`, or `~/.local/share/Monocode Development/` |
+| Platform | Development directory                                                             |
+| -------- | --------------------------------------------------------------------------------- |
+| Linux    | `$XDG_DATA_HOME/Monocode Development/`, or `~/.local/share/Monocode Development/` |
 
 `MONOCODE_NATIVE_DATA_DIR` overrides this development directory.
 
